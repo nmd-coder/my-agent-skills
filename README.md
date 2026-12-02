@@ -25,29 +25,45 @@ Skill hướng dẫn cấu trúc, định dạng và trình bày **quyển báo 
 
 ---
 
+### `uml-erd-diagram-style`
+
+Skill quy chuẩn style, định dạng hiển thị và quy ước mô hình hóa cho 4 loại biểu đồ: **Use Case**, **Class (BCE/MVC)**, **Sequence** và **ERD (vật lý & logic)**.
+
+#### Nội dung chính được đóng gói
+- **Visual Style thống nhất**: Nền trắng hoàn toàn (`#FFFFFF`), viền & đường nối đen `#000000` (`1.0px`), đường nối vuông góc (`Orthogonal`), font `Times New Roman` 14pt, tắt khung biểu đồ ngoài (`showDiagramFrame=F`).
+- **Ngôn ngữ tiếng Việt chủ đạo**: Tên tác nhân, use case, lớp, thuộc tính, phương thức, message, bảng/cột ERD ưu tiên tiếng Việt; chỉ dùng tiếng Anh cho hậu tố/từ khóa kỹ thuật chuẩn (`UI`, `Controller`, `Service`, `DAO`, `alt`, `loop`, `PK`, `FK`, kiểu dữ liệu SQL).
+- **Quy cách từng loại biểu đồ (`references/`)**:
+  - `use-case-diagram.md`: Không vẽ khung biên hệ thống & khung ngoài, giữ quan hệ `«Include»`/`«Extend»`.
+  - `class-diagram.md`: Mô hình BCE (`«boundary»`, `«control»`, `«entity»`, `«interface»`), đủ 3 ngăn và visibility (`+`, `-`, `#`).
+  - `sequence-diagram.md`: Thứ tự `Actor → Boundary → Control → Entity`, đánh số phân cấp (`1`, `1.1`, `1.2`), activation bars, mũi tên trả về nét đứt, `alt`/`loop`.
+  - `erd-diagram.md`: Bảng `UPPER_SNAKE_CASE` không dấu, cột `PascalCase` không dấu, Crow's Foot identifying/non-identifying.
+
+---
+
 ## Cài đặt
 
 ### Dùng `skills` CLI (Khuyên dùng)
 
 ```bash
 # Cài đặt global cho Antigravity
-npx skills add <github-username>/my-agent-skills --skill course-project-report -a antigravity -g -y
+npx skills add nmd-coder/my-agent-skills --skill course-project-report -a antigravity -g -y
+npx skills add nmd-coder/my-agent-skills --skill uml-erd-diagram-style -a antigravity -g -y
 
 # Trên Windows PowerShell (nếu npx.ps1 bị chặn ExecutionPolicy)
-npx.cmd skills add <github-username>/my-agent-skills --skill course-project-report -a antigravity -g -y
+npx.cmd skills add nmd-coder/my-agent-skills --skill uml-erd-diagram-style -a antigravity -g -y
 ```
 
-Để cài cho tất cả các agent được phát hiện trên máy:
+Để cài tất cả skill cho các agent được phát hiện trên máy:
 ```bash
-npx skills add <github-username>/my-agent-skills --skill course-project-report -g -y
+npx skills add nmd-coder/my-agent-skills --all -g -y
 ```
 
 ### Cài đặt thủ công
 
-Copy thư mục `skills/course-project-report` vào thư mục skills global của agent bạn đang dùng:
-- **Antigravity**: `~/.gemini/config/skills/course-project-report`
-- **Claude Code**: `~/.claude/skills/course-project-report`
-- **Gemini CLI**: `~/.gemini/skills/course-project-report`
+Copy thư mục skill trong `skills/` vào thư mục skills global của agent bạn đang dùng:
+- **Antigravity**: `~/.gemini/config/skills/<skill-name>`
+- **Claude Code**: `~/.claude/skills/<skill-name>`
+- **Gemini CLI**: `~/.gemini/skills/<skill-name>`
 
 ---
 
@@ -57,6 +73,13 @@ Copy thư mục `skills/course-project-report` vào thư mục skills global c�
 my-agent-skills/
 ├── README.md
 └── skills/
-    └── course-project-report/
-        └── SKILL.md
+    ├── course-project-report/
+    │   └── SKILL.md
+    └── uml-erd-diagram-style/
+        ├── SKILL.md
+        └── references/
+            ├── class-diagram.md
+            ├── erd-diagram.md
+            ├── sequence-diagram.md
+            └── use-case-diagram.md
 ```
