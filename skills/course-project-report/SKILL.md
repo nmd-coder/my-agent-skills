@@ -50,6 +50,7 @@ Skill này đóng gói chuẩn trình bày **quyển báo cáo Bài tập lớn*
 | **Căn lề** | Trên: **2,5 cm** · Dưới: **2 cm** · Trái: **3,5 cm** · Phải: **2 cm** |
 | **Đánh số trang** | Ở **giữa, phía trên đầu mỗi trang** (`MỞ ĐẦU` bắt đầu từ trang `1`) |
 | **Bảng/Hình khổ ngang** | Đầu bảng nằm ở phía lề trái của trang |
+| **Kiểu bảng (Table layout)** | Dùng kiểu **Grid Table** (đầy đủ đường viền lưới cho các ô, hàng và cột) |
 | **Đánh số đề mục** | Nhóm số tối đa **4 chữ số**, chữ số đầu chỉ số chương/phần (VD: `1.1.2.1`) |
 
 ### Quy tắc gạch đầu dòng & liệt kê
