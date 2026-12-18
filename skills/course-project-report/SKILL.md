@@ -17,27 +17,30 @@ Skill này đóng gói chuẩn trình bày **quyển báo cáo Bài tập lớn*
 
 ## 1. Cấu trúc quyển báo cáo (đúng thứ tự)
 
-- **Độ dài**: Tối thiểu **30 trang**, tối đa **70 trang**.
+- **Độ dài**: Tối thiểu **30 trang**, tối đa **70 trang** (tính phần nội dung chính trở đi hoặc toàn quyển tùy quy mô đề tài).
 - **Thứ tự các phần**:
-  1. **Bìa báo cáo**: Mặc định **1 trang bìa** trên file `.docx` (hoặc **2 trang**: bìa chính + bìa lót giống bìa chính khi đóng quyển in ấn / giảng viên yêu cầu). Khung viền trang bìa dùng **màu đen** (viền đôi); *"trang bìa màu xanh"* là quy ước loại giấy bìa khi in, **không** tô nền xanh hay đổi màu chữ/khung sang màu xanh trong file Word.
-  2. **LỜI CAM ĐOAN** *(nếu có theo mẫu học phần)* & **LỜI CẢM ƠN**: Mỗi mục trên **1 trang riêng** (ngắn gọn, trang trọng).
-  3. **MỤC LỤC**: Trình bày theo Phụ lục D; phần đầu đánh số trang bằng chữ số **La Mã viết thường (`i, ii, iii...`)**, trang bìa **không** đánh số; phần `MỞ ĐẦU` bắt đầu đánh số Ả Rập từ **trang 1**.
-  4. **DANH MỤC CÁC THUẬT NGỮ, KÝ HIỆU VÀ CÁC CHỮ VIẾT TẮT** *(nếu có)*: Giải thích toàn bộ thuật ngữ, ký hiệu, chữ viết tắt được dùng **> 3 lần**, xếp theo thứ tự **ABC**.
-  5. **DANH MỤC HÌNH VẼ** *(nếu có)*: Đánh chỉ số `Hình <chương>.<STT>. <Tên/giải thích>`, đặt **phía dưới** hình vẽ (VD: *Hình 2.1. Sơ đồ minh họa hoạt động của người dùng hệ thống ABC*).
-  6. **DANH MỤC BẢNG BIỂU** *(nếu có)*: Đánh chỉ số `Bảng <chương>.<STT>. <Tên/giải thích>`, đặt **phía trên** bảng biểu (VD: *Bảng 2.1. Bảng tổng hợp số liệu người dùng*).
+  1. **Bìa báo cáo**: Mặc định **1 trang bìa** trên file `.docx` (hoặc **2 trang**: bìa chính + bìa lót giống bìa chính khi in ấn đóng quyển). Dùng mẫu bìa chuẩn bên dưới; không tự ý tô nền xanh hay đổi màu chữ sang xanh trong Word.
+  2. **LỜI CAM ĐOAN** *(nếu có)* & **LỜI CẢM ƠN**: Mỗi mục trên **1 trang riêng** (ngắn gọn, trang trọng; câu kết thúc có thể thụt 1 tab bên trái như đoạn văn hoặc căn phải theo mẫu).
+  3. **MỤC LỤC**: Trình bày theo Mẫu mục lục bên dưới; phần đầu đánh số trang bằng chữ số **La Mã viết thường (`i, ii, iii...`)**, trang bìa **không** đánh số; phần `MỞ ĐẦU` bắt đầu đánh số Ả Rập từ **trang 1**. Trong Mục lục có liệt kê cả dòng `MỤC LỤC`.
+  4. **DANH MỤC CÁC THUẬT NGỮ, KÝ HIỆU VÀ CHỮ VIẾT TẮT** *(nếu có)*: Đặt một câu dẫn ngắn (VD: *Danh mục tổng hợp các thuật ngữ sử dụng trong báo cáo.*), trình bày bằng bảng **Grid Table 4 cột** (`STT` | `Viết tắt` | `Tiếng Anh` | `Tiếng Việt`), giải thích thuật ngữ/chữ viết tắt dùng **> 3 lần**, xếp theo thứ tự **ABC** theo cột `Viết tắt`.
+  5. **DANH MỤC HÌNH VẼ** *(nếu có)*: Liệt kê các hình theo `Hình <chương>.<STT>. <Tên/giải thích>` (hình trong Phụ lục đánh `Hình C.1.`, `Hình C.2.`...).
+  6. **DANH MỤC BẢNG BIỂU** *(nếu có)*: Liệt kê các bảng theo `Bảng <chương>.<STT>. <Tên/giải thích>`.
      *(Nếu học phần có mục **TÓM TẮT (ABSTRACT)**, đặt ngay sau các danh mục và vẫn thuộc phần đầu đánh số La Mã trước `MỞ ĐẦU`.)*
-  7. **MỞ ĐẦU** *(tối đa **2 trang**, bắt đầu từ trang 1)* gồm 5 ý ngắn gọn:
-     - Lý do chọn chủ đề/đề tài
-     - Mục tiêu nghiên cứu (mỗi mục tiêu một gạch đầu dòng `-`)
-     - Đối tượng và phạm vi nghiên cứu (mô hình, phương pháp, công cụ, thuật toán, ngôn ngữ, lý thuyết & vận dụng thực tế; phạm vi thời gian, không gian/địa điểm, lĩnh vực)
-     - Kết quả mong muốn đạt được (gạch đầu dòng `-`)
-     - Cấu trúc của báo cáo (số phần, số chương, tóm tắt nội dung từng chương)
-  8. **Các chương nội dung (`Chương 1`, `Chương 2`, ...)**:
-     - Đầu mỗi chương: **Phần giới thiệu chương** (3–5 câu nêu nội dung dự định trình bày).
+  7. **MỞ ĐẦU** *(chuẩn 2 trang, hoặc 2–5 trang tùy quy mô báo cáo; bắt đầu từ trang 1)* gồm các mục đánh số sát lề trái:
+     - `1. Lý do chọn đề tài`
+     - `2. Mục tiêu nghiên cứu` (nêu mục tiêu tổng quát và mục tiêu cụ thể bằng gạch đầu dòng `-`)
+     - `3. Đối tượng nghiên cứu`
+     - `4. Phạm vi nghiên cứu` *(có thể gộp `3. Đối tượng và phạm vi nghiên cứu` nếu ngắn gọn)*
+     - `5. Phương pháp nghiên cứu` *(nếu cần)*
+     - `6. Kết quả mong muốn của đề tài` (gạch đầu dòng `-`)
+     - `7. Cấu trúc báo cáo` (liệt kê các chương bằng gạch đầu dòng `-`, không in đậm phần mô tả)
+  8. **Các chương nội dung (`CHƯƠNG 1:`, `CHƯƠNG 2:`, ...)**:
+     - Đầu chương có thể vào thẳng mục `X.1.` hoặc có đoạn giới thiệu ngắn (3–5 câu).
      - Các mục/tiểu mục đánh số phân cấp (`1.1.`, `1.1.1.`, ...).
-     - Cuối mỗi chương: **Phần kết luận chương** (trình bày kết quả đạt được trong chương).
-  9. **KẾT LUẬN VÀ KIẾN NGHỊ**: Tách rõ 2 mục `Kết luận` và `Kiến nghị`.
-  10. **TÀI LIỆU THAM KHẢO** *(và Phụ lục nếu có)*.
+     - Cuối mỗi chương có mục tiểu kết đánh số: **`X.Y. Tiểu kết Chương X`** (trình bày tóm tắt kết quả đạt được trong chương).
+  9. **KẾT LUẬN VÀ HƯỚNG PHÁT TRIỂN** *(hoặc `KẾT LUẬN VÀ KIẾN NGHỊ`)*: Đánh số rõ `1. Kết luận`, `2. Hạn chế của đề tài`, `3. Hướng phát triển trong tương lai` *(hoặc `Kiến nghị`)*.
+  10. **TÀI LIỆU THAM KHẢO**.
+  11. **PHỤ LỤC** *(nếu có)*: Chia rõ `Phụ lục A.`, `Phụ lục B.`, `Phụ lục C.` và các tiểu mục `C.1.`, `C.2.`...
 
 ---
 
@@ -46,21 +49,23 @@ Skill này đóng gói chuẩn trình bày **quyển báo cáo Bài tập lớn*
 | Thuộc tính | Quy chuẩn bắt buộc |
 | :--- | :--- |
 | **Khổ giấy & in ấn** | A4 (`210 x 297 mm`), in trên 1 mặt giấy trắng |
-| **Phông, cỡ & màu chữ** | `Times New Roman`, cỡ **14**, **màu chữ đen** (`#000000`) đồng nhất cho toàn bộ văn bản chính, các đề mục và nội dung bảng biểu (không dùng màu xanh/xám mặc định của Word Heading) |
-| **Mật độ & dãn dòng** | Mật độ bình thường (không nén/kéo dãn chữ), dãn dòng **1.5 lines** (`w:line="360"`) |
+| **Phông, cỡ & màu chữ** | `Times New Roman`, cỡ **14** (`w:sz="28"`, `w:szCs="28"`), **màu chữ đen** (`#000000`) đồng nhất cho toàn bộ văn bản chính, các đề mục, **Mục lục**, **Danh mục Hình/Bảng**, **bảng biểu** (có thể dùng `13 pt` chỉ khi bảng nhiều cột dày chữ để không vỡ cột) và **số trang**. Phải gán `Times New Roman` cho cả `docDefaults`, `Normal`, `Heading 1–4`, `TOC 1–4`, `Table` và `Header/Footer` với đủ 4 thuộc tính `ascii`, `hAnsi`, `cs`, `eastAsia`, đồng thời **xóa sạch `*Theme`** (`asciiTheme`, `hAnsiTheme`, `cstheme`, `eastAsiaTheme`) |
+| **Mật độ & dãn dòng** | Mật độ bình thường (không nén/kéo dãn chữ), dãn dòng **1.5 lines** (`w:line="360"`) cho đoạn văn; trong ô bảng dùng `1.15–1.3` cho gọn |
 | **Căn lề & thụt đầu dòng** | Trên: **2,5 cm** · Dưới: **2 cm** · Trái: **3,5 cm** · Phải: **2 cm**. Đoạn văn nội dung căn chỉnh đồng nhất (**Justify**), **thụt đầu dòng 1 tab** (`1,27 cm` / `720 dxa`) |
-| **Ngoại lệ không thụt đầu dòng** | Trang bìa, tiêu đề chương/mục, chú thích hình/bảng, ảnh/sơ đồ căn giữa, nội dung trong ô bảng, Mục lục/Danh mục, Tài liệu tham khảo (hanging indent `1 cm`), chữ ký căn phải |
+| **Ngoại lệ không thụt đầu dòng** | Trang bìa, tiêu đề chương/mục/tiểu mục/nhóm ý, chú thích hình/bảng/thuật toán, ảnh/sơ đồ/công thức căn giữa, nội dung trong ô bảng, Mục lục/Danh mục, Tài liệu tham khảo (hanging indent), chữ ký căn phải |
 | **Đánh số trang** | Ở **giữa, phía trên đầu mỗi trang** (`<w:jc w:val="center"/>`, không dùng tab cố định vì lề trái 3,5 cm lệch tâm với lề phải 2 cm). Trang bìa không đánh số; phần đầu dùng La Mã thường (`i, ii...`); từ `MỞ ĐẦU` trở đi đánh số Ả Rập từ `1` (hiển thị cả trang đầu của `MỞ ĐẦU`, tắt `Different First Page`) |
-| **Ngắt trang & đề mục** | Các mục phần đầu, `MỞ ĐẦU`, mỗi `CHƯƠNG`, `KẾT LUẬN VÀ KIẾN NGHỊ`, `TÀI LIỆU THAM KHẢO` bắt đầu ở trang mới (`pageBreakBefore`). Không đặt `pageBreakBefore` trên đoạn rỗng chứa `sectPr` |
-| **Đánh số, phân cấp & in đậm đề mục** | Nhóm số tối đa **4 chữ số**, chữ số đầu chỉ số chương (VD: `1.1.2.1.`). **Các đề mục được in đậm** để phân cấp rõ ràng; **không tùy tiện in đậm các nội dung thông thường** trong đoạn văn. Tiêu đề cấp 2/3/4 (`1.1.`, `1.1.1.`, `1.1.1.1.`) đặt `left="0"`, `firstLine="0"` ở cả style và `numbering.xml` (xóa `<w:ind>` thừa trên đoạn) để cấp lớn không bị thụt sâu hơn cấp nhỏ; chỉ thụt bậc trong **Mục lục** (`TOC 1/2/3/4`) |
-| **Nhãn Hình & Bảng** | Dùng **in nghiêng thường** (căn giữa, **không in đậm** phần `Hình X.Y.` / `Bảng X.Y.`). Đặt `keepNext` trên nhãn bảng (để dính với bảng) và trên đoạn chứa hình (để dính với nhãn hình). Ưu tiên style riêng (`Hình`, `Bảng`) + `TOC \t` thay cho `SEQ` field dễ dính số thừa khi nhấn `F9` |
-| **Bảng/Hình khổ ngang** | Đầu bảng nằm ở phía lề trái của trang |
-| **Kiểu bảng (Table layout)** | Dùng kiểu **Grid Table** (đầy đủ 6 cạnh viền lưới cho ô, hàng, cột), có padding trong ô (`tblCellMar`), bật `tblHeader` lặp lại hàng tiêu đề khi qua trang và `cantSplit` trên từng hàng; tổng chiều rộng vừa vùng in A4 (`≤ 15,5 cm` / `8788 dxa`) |
+| **Ngắt trang & trang trắng** | Các mục phần đầu, `MỞ ĐẦU`, mỗi `CHƯƠNG`, `KẾT LUẬN...`, `TÀI LIỆU THAM KHẢO`, `PHỤ LỤC` bắt đầu ở trang mới (`pageBreakBefore`). Không đặt `pageBreakBefore` trên đoạn rỗng chứa `sectPr`. **Tuyệt đối không để phát sinh trang trắng sau trang bìa** (nếu đã dùng Section Break `nextPage` sau bìa thì không đặt thêm `pageBreakBefore` ở đoạn đầu trang kế tiếp) |
+| **Phân cấp & kiểu chữ đề mục** | Nhóm số tối đa **4 chữ số**, chữ số đầu chỉ số chương (VD: `1.1.2.1.`). Quy chuẩn phân cấp chuẩn:<br>- **Cấp 1 (`CHƯƠNG X: ...`, `MỞ ĐẦU`, `KẾT LUẬN...`, `TÀI LIỆU THAM KHẢO`, `PHỤ LỤC`)**: Căn giữa, **IN HOA, IN ĐẬM**.<br>- **Cấp 2 (`1.1.`, `2.1.`, `Phụ lục A.`, mục `1.` trong Mở đầu/Kết luận)**: Sát lề trái (`left="0"`, `firstLine="0"`), **IN ĐẬM** (chữ đứng).<br>- **Cấp 3 (`1.1.1.`, `C.1.`)**: Sát lề trái (`left="0"`, `firstLine="0"`), **IN ĐẬM + IN NGHIÊNG**.<br>- **Cấp 4 (`1.1.1.1.` hoặc tiêu đề nhóm ý không đánh số)**: Sát lề trái (`left="0"`, `firstLine="0"`), **IN ĐẬM** hoặc **IN ĐẬM + IN NGHIÊNG** nhất quán — **không thụt đầu dòng 1 tab** để tránh dòng 1 thụt vào còn dòng 2 tụt ra sát lề trái. **Không tùy tiện in đậm các nội dung thông thường** trong đoạn văn |
+| **Định dạng Mục lục & Danh mục** | Chỉ tiêu đề lớn (`MỤC LỤC`, `DANH MỤC HÌNH VẼ`, `DANH MỤC BẢNG BIỂU`) mới in hoa và in đậm. **Toàn bộ các dòng liệt kê bên trong** (kể cả `MỞ ĐẦU`, `CHƯƠNG X`, `1.1.`, `Hình X.Y.`, `Bảng X.Y.`) dùng **chữ đứng thường — tuyệt đối không in đậm, không in nghiêng**, cỡ chữ **14 pt**, dấu chấm dẫn (`....`) thẳng hàng tới số trang căn phải; chỉ thụt bậc theo cấp trong `MỤC LỤC` |
+| **Nhãn Hình, Bảng & Thuật toán** | - **Hình vẽ**: Ảnh căn giữa; nhãn *`Hình X.Y. Tên hình`* đặt **phía dưới**, căn giữa, **in nghiêng thường (không in đậm)**.<br>- **Bảng biểu**: Nhãn *`Bảng X.Y. Tên bảng`* đặt **phía trên**, căn giữa, **in nghiêng thường (không in đậm)**.<br>- **Thuật toán / Mã giả**: Tiêu đề *`Thuật toán X.Y. Tên thuật toán`* đặt **phía trên**, **in đậm + in nghiêng**; nội dung nằm trong khung viền đen gọn.<br>Đặt `keepNext` trên nhãn bảng (dính với bảng) và trên đoạn chứa hình (dính với nhãn hình). Ưu tiên style riêng (`Hình`, `Bảng`) + `TOC \t` thay cho `SEQ` field dễ dính số thừa khi nhấn `F9` |
+| **Công thức toán học** | Căn giữa công thức, đánh số thứ tự `(chương.STT)` (VD: `(1.1)`, `(2.1)`) căn sát lề phải |
+| **Kiểu bảng (Table layout)** | Dùng kiểu **Grid Table** (đầy đủ 6 cạnh viền lưới đen cho ô, hàng, cột), hàng tiêu đề **IN ĐẬM + căn giữa**, có padding trong ô (`tblCellMar`), bật `tblHeader` lặp lại hàng tiêu đề khi qua trang và `cantSplit` trên từng hàng; tổng chiều rộng vừa vùng in A4 (`≤ 15,5 cm` / `8788 dxa`). Nếu có bảng khổ ngang, đầu bảng nằm ở phía lề trái trang |
 
 ### Quy tắc gạch đầu dòng & liệt kê
 - **Tuyệt đối không** sử dụng dấu chấm tròn (`•`, `●`, `○`) làm gạch đầu dòng hay ký hiệu mở đầu cho một ý.
 - Dùng dấu gạch ngang **`-`** cho cấp nội dung thứ nhất (mức 1, lùi đồng bộ theo vị trí 1 tab, VD: `left="1080"`, `hanging="360"`).
 - Dùng dấu cộng **`+`** cho cấp nội dung sâu hơn (mức 2 trở đi lồng trong mức 1, VD: `left="1440"`, `hanging="360"`).
+- Có thể dùng đánh số `(1)`, `(2)`, `(3)` khi liệt kê các nguyên nhân/bước nối tiếp trong đoạn văn học thuật.
 
 ### Văn phong, mạch lạc & nguyên tắc chỉnh sửa
 - **Văn phong học thuật**: Chuyên nghiệp, khách quan, tự nhiên, rõ ràng và súc tích; sử dụng đúng thuật ngữ chuyên ngành IT; hạn chế diễn đạt sáo rỗng, dài dòng hoặc mang cảm giác văn bản do AI tạo ra.
@@ -73,68 +78,76 @@ Skill này đóng gói chuẩn trình bày **quyển báo cáo Bài tập lớn*
 - Không viết tắt cụm từ dài hoặc cả mệnh đề.
 
 ### Quy tắc trích dẫn Tài liệu tham khảo
-1. **Phân nhóm ngôn ngữ**: Xếp riêng theo từng ngôn ngữ (Việt, Anh, Pháp, Đức, Nga, Trung, Nhật...). Giữ nguyên văn tài liệu tiếng nước ngoài, không phiên âm hay dịch (ngôn ngữ ít người biết có thể kèm bản dịch tiếng Việt).
-2. **Thứ tự ABC**:
-   - Tác giả nước ngoài: xếp ABC theo **họ**.
-   - Tác giả Việt Nam: xếp ABC theo **tên**, giữ nguyên thứ tự thông thường (không đảo tên lên trước họ).
-   - Không có tên tác giả: xếp ABC theo chữ cái đầu tên cơ quan ban hành.
-3. **Định dạng từng loại**:
-   - **Sách / Giáo trình / Báo cáo**:
-     `Tên tác giả hoặc cơ quan ban hành (Năm xuất bản), *Tên sách/giáo trình/báo cáo*, Nhà xuất bản, Nơi xuất bản.`
-   - **Bài báo tạp chí / Bài trong sách**:
-     `Tên các tác giả (Năm công bố), "Tên bài báo", *Tên tạp chí hoặc tên sách*, Tập(Số), trang đầu-trang cuối.`
-   - **Văn bản pháp quy / Quy chuẩn**:
-     `Cơ quan ban hành (Năm ban hành), *Tên/Số hiệu văn bản quy phạm*, Nơi ban hành.`
-   - **Tài liệu trực tuyến / Website**:
-     `Tác giả hoặc tổ chức (Năm), *Tên tài liệu/trang web*, URL.`
-4. **Thụt lề**: Nếu mục dài hơn 1 dòng, từ dòng thứ 2 lùi vào **1 cm** so với dòng đầu (hanging indent `1 cm` = `567 dxa`).
+Tùy mẫu học phần, chọn **1 trong 2 chuẩn** nhất quán toàn bài (không trộn lẫn):
+1. **Chuẩn đánh số `[1]`, `[2]` (IEEE — phổ biến cho báo cáo kỹ thuật/IT có trích dẫn `[1]` trong văn bản)**:
+   - Đánh số `[1]`, `[2]`, ... theo thứ tự xuất hiện hoặc ABC, áp dụng hanging indent gọn đều.
+   - Format: `[STT] Tên tác giả, "Tên bài báo/tài liệu", *Tên tạp chí/hội nghị/nhà xuất bản*, năm, trang (hoặc URL kèm ngày truy cập).`
+2. **Chuẩn phân nhóm ngôn ngữ & xếp ABC (theo quy chuẩn chung)**:
+   - Tách riêng từng ngôn ngữ (Việt, Anh...); giữ nguyên văn tiếng nước ngoài.
+   - Sắp xếp ABC: tác giả nước ngoài theo **họ**; tác giả Việt Nam theo **tên** (giữ nguyên họ-tên, không đảo); không có tác giả xếp theo tên cơ quan ban hành.
+   - Sách/Báo cáo: `Tên tác giả/cơ quan (Năm), *Tên sách/báo cáo*, Nhà xuất bản, Nơi xuất bản.`
+   - Bài báo: `Tên các tác giả (Năm), "Tên bài báo", *Tên tạp chí/sách*, Tập(Số), trang-trang.`
+   - Từ dòng thứ 2 lùi vào **1 cm** (hanging indent `1 cm` = `567 dxa`).
+- **Lưu ý sạch lỗi**: Không để sót mã LaTeX thô (VD: `$\Delta$`) hay dấu chấm thừa trước ngoặc (`.[6]`).
 
 ---
 
-## 3. Mẫu Bìa & Mẫu Mục lục (Phụ lục C & D)
+## 3. Mẫu Bìa & Mẫu Mục lục
 
-### Mẫu bìa (Phụ lục C)
+### Mẫu bìa chuẩn
 ```text
-ĐẠI HỌC CÔNG NGHIỆP HÀ NỘI          (In hoa, IN ĐẬM)
-TRƯỜNG CÔNG NGHỆ THÔNG TIN VÀ TRUYỀN THÔNG   (In hoa, IN ĐẬM)
----------------------------------------      (Tách thoáng dưới chân chữ)
+ĐẠI HỌC CÔNG NGHIỆP HÀ NỘI                  (In hoa, IN ĐẬM)
+TRƯỜNG CÔNG NGHỆ THÔNG TIN VÀ TRUYỀN THÔNG  (In hoa, IN ĐẬM)
+---------------------------------------     (Tách thoáng dưới chân chữ)
 [Logo HaUI - School of Information & Communications Technology]
 
-BÁO CÁO BÀI TẬP LỚN                  (In hoa, IN ĐẬM)
-HỌC PHẦN: <MÃ – TÊN HỌC PHẦN>
+BÁO CÁO BTL THUỘC HỌC PHẦN                  (In hoa, IN ĐẬM)
+<TÊN HỌC PHẦN>                              (In hoa, IN ĐẬM)
+Đề tài:                                     (In đậm, IN NGHIÊNG)
+<TÊN CHỦ ĐỀ NGHIÊN CỨU>                     (In hoa, IN ĐẬM)
 
-TÊN CHỦ ĐỀ NGHIÊN CỨU                (In hoa, IN ĐẬM)
+Mã lớp độc lập: <Mã lớp>                    (In đậm)
+GVHD: <Học hàm, học vị. Họ và tên>          (In đậm)
+Nhóm: <Số nhóm>                             (In đậm)
+Sinh viên thực hiện:                        (In đậm)
+    <Họ và tên SV 1>    <Mã SV>   <Lớp>  <Khóa>
+    <Họ và tên SV 2>    <Mã SV>   <Lớp>  <Khóa>
 
-GVHD: ......... (Ghi học hàm, học vị chuẩn: ThS., TS., PGS.TS., Họ và tên)
-Nhóm / Lớp: ................... Khóa: ...................
-Sinh viên: Họ và tên – Mã SV
-
-Hà Nội – Năm 202...                  (In đậm, đặt gần sát đáy khung bìa)
+Hà Nội - <Năm>                              (In đậm, in nghiêng, đặt gần sát đáy trang)
 ```
 
 **Lưu ý dàn trang bìa Word (`.docx`)**:
-- Toàn bộ nội dung trang bìa phải nằm **trọn trong 1 trang** bên trong khung viền đen (`pgBorders`), phân bố khoảng cách đều từ trên xuống dưới để dòng `Hà Nội – Năm 202...` nằm gần sát đáy khung mà **không tràn sang trang 2**.
-- Lưu ý cơ chế gộp khoảng cách đoạn trong Word: giữa hai đoạn văn liền kề, khoảng cách thực tế là `max(after_trên, before_dưới)` (không cộng dồn), trong khi giữa đoạn văn và bảng (`<w:tbl>`) thì giữ nguyên; chỉ nên tăng `before` của dòng `Hà Nội – Năm 202...` ở mức vừa khít vùng in A4 (`14287 dxa`) sau khi đã trừ phần trên và bảng thông tin.
-- Bật `<w:updateFields w:val="true"/>` trong `word/settings.xml` để Word tự cập nhật số trang khi mở file; nếu môi trường có Word/LibreOffice, luôn render ra ảnh/PDF để kiểm tra trực quan trang bìa và phân cấp mục lục trước khi bàn giao.
+- Toàn bộ nội dung trang bìa phải nằm **trọn trong 1 trang** (khung viền trang bìa là tùy chọn theo yêu cầu từng bộ môn/giảng viên; nếu dùng khung thì dùng **viền đôi màu đen** `w:val="double"`, `w:color="000000"`, mặc định bìa mẫu mới không dùng khung hoặc theo file mẫu được cung cấp). Phân bố khoảng cách hợp lý từ trên xuống dưới để dòng `Hà Nội - <Năm>` nằm **gần sát đáy trang/khung bìa**, **không** để khoảng trống lớn bên dưới và **không tràn sang trang 2**.
+- Khối thông tin `Sinh viên thực hiện:` dùng bảng không viền (`borders: none`) hoặc tab stop thẳng cột (`Họ tên` | `Mã SV` | `Lớp` | `Khóa`).
+- Lưu ý cơ chế gộp khoảng cách đoạn trong Word: giữa hai đoạn văn liền kề, khoảng cách thực tế là `max(after_trên, before_dưới)` (không cộng dồn), trong khi giữa đoạn văn và bảng (`<w:tbl>`) thì giữ nguyên.
+- Bật `<w:updateFields w:val="true"/>` trong `word/settings.xml` để Word tự cập nhật số trang khi mở file; luôn render ra ảnh/PDF để kiểm tra trực quan: **không có trang trắng chen sau bìa**, đúng font `Times New Roman`, phân cấp `X.Y.` đậm / `X.Y.Z.` đậm nghiêng, và Mục lục/Danh mục hình/bảng chữ đứng không in đậm trước khi bàn giao.
 
-### Mẫu mục lục (Phụ lục D)
+### Mẫu mục lục
 ```text
-MỤC LỤC                                                Trang
-Lời cam đoan *(nếu có)* ................................... i
-Lời cảm ơn ............................................... ii
-Danh mục các thuật ngữ, ký hiệu và các chữ viết tắt ...... iv
-Danh mục hình vẽ .......................................... v
-Danh mục bảng biểu ....................................... vi
-Tóm tắt (Abstract) *(nếu có)* ........................... vii
-MỞ ĐẦU .................................................... 1
-CHƯƠNG 1. ...
-  1.1. ...
-    1.1.1. ...
-    1.1.2. ...
-CHƯƠNG 2. ...
-  2.1. ...
-KẾT LUẬN VÀ KIẾN NGHỊ
-TÀI LIỆU THAM KHẢO
+MỤC LỤC                                                (In hoa, IN ĐẬM, căn giữa)
+LỜI CẢM ƠN ............................................... i   (Toàn bộ danh mục bên dưới
+MỤC LỤC ................................................. ii    chữ đứng thường, KHÔNG in đậm,
+DANH MỤC CÁC THUẬT NGỮ, KÝ HIỆU VÀ CHỮ VIẾT TẮT ........ vii    KHÔNG in nghiêng, cỡ 14)
+DANH MỤC HÌNH VẼ ........................................ ix
+DANH MỤC BẢNG BIỂU ....................................... x
+MỞ ĐẦU ................................................... 1
+  1. Lý do chọn đề tài ................................... 1
+  ...
+CHƯƠNG 1: ... ............................................ 6
+  1.1. ... ............................................... 6
+    1.1.1. ... ........................................... 6
+  1.4. Tiểu kết Chương 1 ................................ 21
+CHƯƠNG 2: ... ........................................... 22
+  ...
+KẾT LUẬN VÀ HƯỚNG PHÁT TRIỂN ............................ 50
+  1. Kết luận ........................................... 50
+  2. Hạn chế của đề tài ................................. 50
+  3. Hướng phát triển trong tương lai ................... 50
+TÀI LIỆU THAM KHẢO ...................................... 51
+PHỤ LỤC ................................................. 52
+  Phụ lục A. ... ........................................ 52
+  Phụ lục C. ... ........................................ 54
+    C.1. ... ............................................ 54
 ```
 
 ---
