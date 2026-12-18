@@ -11,7 +11,7 @@ Tổng hợp các Agent Skills tùy chỉnh tuân theo chuẩn hệ sinh thái [
 Skill hướng dẫn cấu trúc, định dạng và trình bày **quyển báo cáo Bài tập lớn (`.docx`)** và **slide bảo vệ (`.pptx`)** cho các học phần thuộc lĩnh vực Công nghệ thông tin (IT).
 
 #### Nội dung chính được đóng gói
-- **Cấu trúc quyển báo cáo (30–70 trang)**: Đầy đủ thứ tự từ Trang bìa xanh + Bìa lót, Lời cảm ơn, Mục lục, Danh mục thuật ngữ/hình vẽ/bảng biểu, Mở đầu (tối đa 2 trang, bắt đầu từ trang 1), các chương (kèm giới thiệu 3–5 câu và kết luận chương), Kết luận & Kiến nghị, đến Tài liệu tham khảo.
+- **Cấu trúc quyển báo cáo (từ 30 trang trở lên, không giới hạn tối đa)**: Đầy đủ thứ tự từ Trang bìa + Bìa lót (nếu có), Lời cảm ơn, Mục lục, Danh mục thuật ngữ/hình vẽ/bảng biểu, Mở đầu (bắt đầu từ trang 1), các chương (kèm Tiểu kết Chương), Kết luận & Kiến nghị / Hướng phát triển, Tài liệu tham khảo đến Phụ lục.
 - **Quy cách định dạng Word (`.docx`)**:
   - Khổ A4 (`210 x 297 mm`), font `Times New Roman` cỡ **14**, dãn dòng **1.5 lines**.
   - Căn lề: Trên `2,5 cm` · Dưới `2 cm` · Trái `3,5 cm` · Phải `2 cm`.
