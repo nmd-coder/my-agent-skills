@@ -117,11 +117,26 @@ Hà Nội - <Năm>                              (In đậm, in nghiêng, đặt 
 ```
 
 **Lưu ý dàn trang bìa Word (`.docx`)**:
-- Toàn bộ nội dung trang bìa phải nằm **trọn trong 1 trang** (khung viền trang bìa là tùy chọn theo yêu cầu từng bộ môn/giảng viên; mặc định bìa mẫu mới không dùng khung hoặc theo file mẫu). **Nếu trang bìa có khung viền đôi đen**, tuyệt đối **không** dùng `pgBorders w:offsetFrom="page"` (vì `w:space` tối đa `31 pt ≈ 1,09 cm` khiến khung bung sát mép giấy) và cũng **không** đặt `offsetFrom="text"` với `space` lớn (`18–24 pt`) trên lề hẹp `2 cm` (làm khung thò ra ngoài dấu căn lề). Thay vào đó, hãy dùng **1 trong 2 cách** để khung **bó gọn vào trong đúng theo lề chữ**:
-  - **Cách 1 (Khuyên dùng)**: Bọc toàn bộ nội dung bìa trong **1 bảng 1 cột 1 hàng (wrapper table)** có viền đôi màu đen (`w:val="double"`, `w:color="000000"`), đặt đúng chiều rộng vùng in (`≤ 15,5 cm` / `8788 dxa`) — khung sẽ nằm **khớp tuyệt đối bên trong 4 dấu căn lề**, không bao giờ tràn mép.
-  - **Cách 2**: Dùng `<w:pgBorders w:offsetFrom="text">` nhưng đặt `w:space="6"`–`"10"` pt (sát khối chữ `2–3,5 mm`) và đặt lề riêng cân đối cho Section bìa (VD: `top=2,5 cm`, `bottom=2,5 cm`, `left=3,0 cm`, `right=2,5 cm`).
-- Phân bố khoảng cách hợp lý từ trên xuống dưới để dòng `Hà Nội - <Năm>` nằm **gần sát đáy trang/khung bìa**, **không** để khoảng trống lớn bên dưới và **không tràn sang trang 2**.
-- Khối thông tin `Sinh viên thực hiện:` dùng bảng không viền (`borders: none`) hoặc tab stop thẳng cột (`Họ tên` | `Mã SV` | `Lớp` | `Khóa`).
+- Toàn bộ nội dung trang bìa phải nằm **trọn trong 1 trang** A4 dọc (`w:w="11906" w:h="16838"`). **Tuyệt đối không thu nhỏ lề giấy (`pgMar`) của trang bìa xuống dưới `2,0 cm`** (giữ `top="1417"` `2,5 cm`, `bottom="1134"` `2,0 cm`, `left="1701"`–`"1984"` `3,0–3,5 cm`, `right="1134"`–`"1417"` `2,0–2,5 cm`).
+- Khung viền trang bìa là tùy chọn theo yêu cầu từng bộ môn/giảng viên (mặc định bìa mẫu mới không dùng khung hoặc theo file mẫu). **Nếu trang bìa có khung viền**, phải dùng **đúng thông số chuẩn Microsoft Word** sau để khung **bó sát qua 4 góc dấu căn lề (`┌ ┐ └ ┘`)**, chừa trọn lề trắng xung quanh trang:
+  - **Trong giao diện Word (`Design → Page Borders → Options`)**:
+    - `Setting`: **Box** · `Apply to`: **This section - First page only**
+    - `Style / Art`: Khung Art chuẩn (Width **18 pt**) hoặc viền đôi
+    - `Measure from`: **Text** · `Margin`: **Top `1 pt`**, **Bottom `1 pt`**, **Left `4 pt`**, **Right `4 pt`**
+    - Tích chọn: `Always display in front`, `Surround header`, `Surround footer` (bỏ tích `Align paragraph borders...`)
+  - **Trong XML (`.docx` tạo mới bằng script)**:
+    ```xml
+    <w:pgBorders w:zOrder="front" w:display="firstPage" w:offsetFrom="text">
+      <w:top w:val="double" w:sz="6" w:space="1" w:color="000000"/>
+      <w:left w:val="double" w:sz="6" w:space="4" w:color="000000"/>
+      <w:bottom w:val="double" w:sz="6" w:space="1" w:color="000000"/>
+      <w:right w:val="double" w:sz="6" w:space="4" w:color="000000"/>
+    </w:pgBorders>
+    ```
+    *(Nếu chỉnh sửa trên file `.docx` mẫu đã có sẵn khung `Art 18 pt`, giữ nguyên thuộc tính `Art` gốc và chỉ chỉnh `w:display="firstPage"`, `w:offsetFrom="text"`, `top/bottom w:space="1"`, `left/right w:space="4"`.)*
+  - **Cấm tuyệt đối**: Không dùng `w:offsetFrom="page"`, không đặt `w:space` lớn (`12–31 pt`), và không bọc bảng 1×1 làm vỡ khoảng cách đáy trang.
+- Khối thông tin `Mã lớp độc lập / GVHD / Nhóm / Sinh viên thực hiện:` đặt sát lề trái vùng chữ (hoặc thụt nhẹ `~0,5–1 cm`), danh sách sinh viên dùng bảng không viền (`borders: none`) hoặc tab stop thẳng cột (`Họ tên` | `Mã SV` | `Lớp` | `Khóa`).
+- Phân bố khoảng cách hợp lý từ trên xuống dưới để dòng `Hà Nội - <Năm>` nằm **gần sát đáy vùng chữ của trang 1**, **không** để khoảng trống lớn bên dưới và **không tràn sang trang 2**.
 - Lưu ý cơ chế gộp khoảng cách đoạn trong Word: giữa hai đoạn văn liền kề, khoảng cách thực tế là `max(after_trên, before_dưới)` (không cộng dồn), trong khi giữa đoạn văn và bảng (`<w:tbl>`) thì giữ nguyên.
 - Bật `<w:updateFields w:val="true"/>` trong `word/settings.xml` để Word tự cập nhật số trang khi mở file; luôn render ra ảnh/PDF để kiểm tra trực quan: **không có trang trắng chen sau bìa**, đúng font `Times New Roman`, phân cấp `X.Y.` đậm / `X.Y.Z.` đậm nghiêng, và Mục lục/Danh mục hình/bảng chữ đứng không in đậm trước khi bàn giao.
 
