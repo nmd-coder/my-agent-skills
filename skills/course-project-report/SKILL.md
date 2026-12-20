@@ -49,7 +49,7 @@ Skill này đóng gói chuẩn trình bày **quyển báo cáo Bài tập lớn*
 | Thuộc tính | Quy chuẩn bắt buộc |
 | :--- | :--- |
 | **Khổ giấy & in ấn** | **Mọi section (`<w:sectPr>`)** đều phải đặt chuẩn **A4 dọc** (`<w:pgSz w:w="11906" w:h="16838"/>` = `210 x 297 mm`), in trên 1 mặt giấy trắng. Kiểm tra toàn bộ `<w:sectPr>` trong `word/document.xml` để không sót section nào bị rơi về khổ `Letter` (`12240 x 15840`) mặc định của Word/`python-docx`. Không xoay ngang (`landscape`) các bảng dữ liệu 5–8 cột thông thường nếu vẫn bố trí vừa A4 dọc |
-| **Phông, cỡ & màu chữ** | `Times New Roman`, cỡ **14** (`w:sz="28"`, `w:szCs="28"`), **màu chữ đen** (`#000000`) đồng nhất cho toàn bộ văn bản chính, các đề mục, **Mục lục**, **Danh mục Hình/Bảng**, **nhãn Hình/Bảng**, **bảng biểu** (tất cả bảng — kể cả Danh mục thuật ngữ và bảng dữ liệu — đều mặc định **14 pt**; chỉ giảm xuống `12–13 pt` khi bảng quá nhiều cột không thể chứa vừa) và **số trang** ở Header. Phải gán `Times New Roman` và `w:sz="28"`/`w:szCs="28"` cho cả `docDefaults`, `Normal`, `Normal Table`/`TableGrid`, `Heading 1–4`, `TOC 1–4`, `Caption` và `Header`/`Footer`/`Page Number` (cả trong `styles.xml` lẫn `<w:rPr>` từng run của bảng, TOC và `header*.xml`) với đủ 4 thuộc tính `ascii`, `hAnsi`, `cs`, `eastAsia`, đồng thời **xóa sạch `*Theme`** (`asciiTheme`, `hAnsiTheme`, `cstheme`, `eastAsiaTheme`) |
+| **Phông, cỡ & màu chữ** | `Times New Roman`, cỡ **14** (`w:sz="28"`, `w:szCs="28"`), **màu chữ đen** (`#000000`) đồng nhất cho toàn bộ văn bản chính, các đề mục, **Mục lục**, **Danh mục Hình/Bảng**, **nhãn Hình/Bảng**, **bảng biểu** (tất cả bảng — kể cả Danh mục thuật ngữ và bảng dữ liệu — đều mặc định **14 pt**; chỉ giảm xuống `12–13 pt` khi bảng quá nhiều cột không thể chứa vừa) và **số trang** ở Header *(ngoại lệ duy nhất: **khối tiêu đề trên trang bìa** dùng cỡ **16 pt** / `w:sz="32"`, xem Mục 3)*. Phải gán `Times New Roman` và `w:sz="28"`/`w:szCs="28"` cho cả `docDefaults`, `Normal`, `Normal Table`/`TableGrid`, `Heading 1–4`, `TOC 1–4`, `Caption` và `Header`/`Footer`/`Page Number` (cả trong `styles.xml` lẫn `<w:rPr>` từng run của bảng, TOC và `header*.xml`) với đủ 4 thuộc tính `ascii`, `hAnsi`, `cs`, `eastAsia`, đồng thời **xóa sạch `*Theme`** (`asciiTheme`, `hAnsiTheme`, `cstheme`, `eastAsiaTheme`) |
 | **Mật độ & dãn dòng** | Mật độ bình thường (không nén/kéo dãn chữ), dãn dòng **1.5 lines** (`w:line="360"`) cho đoạn văn; trong ô bảng dùng `1.15–1.3` cho gọn |
 | **Căn lề & thụt đầu dòng** | Trên: **2,5 cm** · Dưới: **2 cm** · Trái: **3,5 cm** · Phải: **2 cm**. Đoạn văn nội dung căn chỉnh đồng nhất (**Justify**), **thụt đầu dòng 1 tab** (`1,27 cm` / `720 dxa`) |
 | **Ngoại lệ không thụt đầu dòng** | Trang bìa, tiêu đề chương/mục/tiểu mục/nhóm ý, chú thích hình/bảng/thuật toán, ảnh/sơ đồ/công thức căn giữa, nội dung trong ô bảng, Mục lục/Danh mục, Tài liệu tham khảo (hanging indent), chữ ký căn phải |
@@ -110,49 +110,62 @@ Tùy mẫu học phần, chọn **1 trong 2 chuẩn** nhất quán toàn bài (k
 
 ### Mẫu bìa chuẩn
 ```text
-ĐẠI HỌC CÔNG NGHIỆP HÀ NỘI                  (In hoa, IN ĐẬM)
-TRƯỜNG CÔNG NGHỆ THÔNG TIN VÀ TRUYỀN THÔNG  (In hoa, IN ĐẬM)
----------------------------------------     (Tách thoáng dưới chân chữ)
-[Logo HaUI - School of Information & Communications Technology]
+ĐẠI HỌC CÔNG NGHIỆP HÀ NỘI                  (14 pt, In hoa, IN ĐẬM, căn giữa)
+TRƯỜNG CÔNG NGHỆ THÔNG TIN VÀ TRUYỀN THÔNG  (14 pt, In hoa, IN ĐẬM, căn giữa)
+----------------------------------------    (14 pt, 40 dấu '-', IN ĐẬM, căn giữa)
+[Logo HaUI - vuông ~4,23 x 4,23 cm, căn giữa, keepNext]
 
-BÁO CÁO BTL THUỘC HỌC PHẦN                  (In hoa, IN ĐẬM)
-<TÊN HỌC PHẦN>                              (In hoa, IN ĐẬM)
-Đề tài:                                     (In đậm, IN NGHIÊNG)
-<TÊN CHỦ ĐỀ NGHIÊN CỨU>                     (In hoa, IN ĐẬM)
+BÁO CÁO BTL THUỘC HỌC PHẦN                  (16 pt, In hoa, IN ĐẬM, căn giữa)
+<TÊN HỌC PHẦN>                              (16 pt, In hoa, IN ĐẬM, căn giữa)
+Đề tài:                                     (16 pt, IN ĐẬM + IN NGHIÊNG, căn giữa)
+<TÊN ĐỀ TÀI / CHỦ ĐỀ NGHIÊN CỨU>            (16 pt, In hoa, IN ĐẬM, căn giữa)
 
-Mã lớp độc lập: <Mã lớp>                    (In đậm)
-GVHD: <Học hàm, học vị. Họ và tên>          (In đậm)
-Nhóm: <Số nhóm>                             (In đậm)
-Sinh viên thực hiện:                        (In đậm)
-    <Họ và tên SV 1>    <Mã SV>   <Lớp>  <Khóa>
-    <Họ và tên SV 2>    <Mã SV>   <Lớp>  <Khóa>
+Mã lớp độc lập: <Mã lớp>                    (14 pt, IN ĐẬM, lùi trái 2,38 cm)
+GVHD: <Học hàm, học vị. Họ và tên>          (14 pt, IN ĐẬM, lùi trái 2,38 cm)
+Nhóm: <Số nhóm>                             (14 pt, IN ĐẬM, lùi trái 2,38 cm)
+Sinh viên thực hiện:                        (14 pt, IN ĐẬM, lùi trái 2,38 cm)
+    <Họ và tên SV 1>  <Mã SV>  <Lớp>  <Khóa>   (14 pt, chữ thường, bảng 4 cột không viền)
+    <Họ và tên SV 2>  <Mã SV>  <Lớp>  <Khóa>
 
-Hà Nội - <Năm>                              (In đậm, in nghiêng, đặt gần sát đáy trang)
+Hà Nội - <Năm>                              (14 pt, IN ĐẬM + IN NGHIÊNG, căn giữa đáy trang)
 ```
 
-**Lưu ý dàn trang bìa Word (`.docx`)**:
-- Toàn bộ nội dung trang bìa phải nằm **trọn trong 1 trang** A4 dọc (`w:w="11906" w:h="16838"`). **Tuyệt đối không thu nhỏ lề giấy (`pgMar`) của trang bìa xuống dưới `2,0 cm`** (giữ `top="1417"` `2,5 cm`, `bottom="1134"` `2,0 cm`, `left="1701"`–`"1984"` `3,0–3,5 cm`, `right="1134"`–`"1417"` `2,0–2,5 cm`).
-- Khung viền trang bìa là tùy chọn theo yêu cầu từng bộ môn/giảng viên (mặc định bìa mẫu mới không dùng khung hoặc theo file mẫu). **Nếu trang bìa có khung viền**, phải dùng **đúng thông số chuẩn Microsoft Word** sau để khung **bó sát qua 4 góc dấu căn lề (`┌ ┐ └ ┘`)**, chừa trọn lề trắng xung quanh trang:
+**Lưu ý dàn trang bìa Word (`.docx`)** *(trích chuẩn từ file mẫu)*:
+- **Khổ giấy & lề Section 0 (trang bìa)**: Toàn bộ nội dung trang bìa nằm **trọn trong 1 trang** A4 dọc (`w:w="11906" w:h="16838"`). Dùng đúng lề sau và **đặt `header="0" footer="0"`** để header/footer mặc định không đẩy hoặc cắt khung viền:
+  ```xml
+  <w:pgSz w:w="11906" w:h="16838"/>
+  <w:pgMar w:top="1417" w:right="1134" w:bottom="1134" w:left="1984"
+           w:header="0" w:footer="0" w:gutter="0"/>
+  ```
+  *(Tức Trên `2,5 cm` · Dưới `2,0 cm` · Trái `3,5 cm` · Phải `2,0 cm` — bề rộng vùng chữ `8788 dxa` = `15,5 cm`. **Tuyệt đối không thu nhỏ lề giấy xuống dưới `2,0 cm`**.)*
+- **Khung viền trang bìa (`pgBorders`)**: **Nếu trang bìa có khung viền**, dùng đúng khung **Art `twistedLines1` 18 pt** chuẩn của Word để khung **bó sát qua 4 góc dấu căn lề (`┌ ┐ └ ┘`)**, chừa trọn lề trắng xung quanh trang:
   - **Trong giao diện Word (`Design → Page Borders → Options`)**:
     - `Setting`: **Box** · `Apply to`: **This section - First page only**
-    - `Style / Art`: Khung Art chuẩn (Width **18 pt**) hoặc viền đôi
+    - `Art`: **twistedLines1** (khung đôi xanh có hoa văn góc, **Width: `18 pt`**)
     - `Measure from`: **Text** · `Margin`: **Top `1 pt`**, **Bottom `1 pt`**, **Left `4 pt`**, **Right `4 pt`**
-    - Tích chọn: `Always display in front`, `Surround header`, `Surround footer` (bỏ tích `Align paragraph borders...`)
-  - **Trong XML (`.docx` tạo mới bằng script)**:
+  - **Trong XML (`sectPr` của trang bìa)**:
     ```xml
-    <w:pgBorders w:zOrder="front" w:display="firstPage" w:offsetFrom="text">
-      <w:top w:val="double" w:sz="6" w:space="1" w:color="000000"/>
-      <w:left w:val="double" w:sz="6" w:space="4" w:color="000000"/>
-      <w:bottom w:val="double" w:sz="6" w:space="1" w:color="000000"/>
-      <w:right w:val="double" w:sz="6" w:space="4" w:color="000000"/>
+    <w:pgBorders w:display="firstPage">
+      <w:top w:val="twistedLines1" w:sz="18" w:space="1" w:color="auto"/>
+      <w:left w:val="twistedLines1" w:sz="18" w:space="4" w:color="auto"/>
+      <w:bottom w:val="twistedLines1" w:sz="18" w:space="1" w:color="auto"/>
+      <w:right w:val="twistedLines1" w:sz="18" w:space="4" w:color="auto"/>
     </w:pgBorders>
     ```
-    *(Nếu chỉnh sửa trên file `.docx` mẫu đã có sẵn khung `Art 18 pt`, giữ nguyên thuộc tính `Art` gốc và chỉ chỉnh `w:display="firstPage"`, `w:offsetFrom="text"`, `top/bottom w:space="1"`, `left/right w:space="4"`.)*
+    *(Mặc định `w:offsetFrom` trong Word là `"text"` — có thể ghi rõ `w:offsetFrom="text"`. **Không** tự ý đổi sang `w:val="double" w:sz="6"` khi làm theo mẫu này. Lưu ý: `twistedLines1` là khung Art của Microsoft Word nên cần mở kiểm chứng bằng Word; LibreOffice/một số trình xem PDF có thể không vẽ được viền Art này.)*
   - **Cấm tuyệt đối**: Không dùng `w:offsetFrom="page"`, không đặt `w:space` lớn (`12–31 pt`), và không bọc bảng 1×1 làm vỡ khoảng cách đáy trang.
-- Khối thông tin `Mã lớp độc lập / GVHD / Nhóm / Sinh viên thực hiện:` đặt sát lề trái vùng chữ (hoặc thụt nhẹ `~0,5–1 cm`), danh sách sinh viên dùng bảng không viền (`borders: none`) hoặc tab stop thẳng cột (`Họ tên` | `Mã SV` | `Lớp` | `Khóa`).
-- Phân bố khoảng cách hợp lý từ trên xuống dưới để dòng `Hà Nội - <Năm>` nằm **gần sát đáy vùng chữ của trang 1**, **không** để khoảng trống lớn bên dưới và **không tràn sang trang 2**.
+- **Thông số chi tiết từng dòng trên bìa** *(tất cả dùng `line="360"`, `lineRule="auto"`, font `Times New Roman`, màu `#000000`)*:
+  - **Mọi đoạn căn giữa** (`ĐẠI HỌC...`, `TRƯỜNG...`, gạch ngang, logo, khối tiêu đề, `Hà Nội - <Năm>`) **bắt buộc ghi rõ `<w:ind w:left="0" w:firstLine="0"/>`** để không bị kế thừa `firstLine` từ style `Normal` làm lệch tâm sang phải.
+  - `ĐẠI HỌC CÔNG NGHIỆP HÀ NỘI`: `14 pt` (`sz="28"`), đậm, `after="0"`.
+  - `TRƯỜNG CÔNG NGHỆ THÔNG TIN VÀ TRUYỀN THÔNG`: `14 pt`, đậm, `before="120"`, `after="0"`.
+  - Dòng gạch ngang: `----------------------------------------` (40 dấu `-`), `14 pt`, đậm, `before="60"`, `after="120"`.
+  - Logo HaUI: vuông `1522095 × 1522095 EMU` (`≈ 4,23 × 4,23 cm`), `after="120"`, bật `<w:keepNext/>`.
+  - `BÁO CÁO BTL THUỘC HỌC PHẦN`, `<TÊN HỌC PHẦN>`, `Đề tài:` *(đậm + nghiêng)*, `<TÊN ĐỀ TÀI>` *(có thể kèm dòng phụ đề tiếng Anh trong ngoặc)*: **`16 pt` (`w:sz="32"`, `w:szCs="32"`)**, đậm, `after="120"`.
+  - **Khối thông tin** (`Mã lớp độc lập:`, `GVHD:`, `Nhóm:`, `Sinh viên thực hiện:`): `14 pt`, đậm, căn trái, `after="120"`, **lùi trái `<w:ind w:left="1350" w:firstLine="0"/>`** (`≈ 2,38 cm` — không cộng dồn `left + firstLine` để tránh lệch dòng 2 nếu chữ dài xuống hàng).
+  - **Bảng danh sách sinh viên**: Bảng **4 cột KHÔNG viền** (`borders: none`), `<w:tblW w:w="6870" w:type="dxa"/>` (`≈ 12,12 cm`), `<w:tblLayout w:type="fixed"/>`, **`<w:jc w:val="right"/>`** (thụt mép trái bảng vào `8788 - 6870 = 1918 dxa` ≈ `3,38 cm`, tức lùi sâu hơn nhãn `Sinh viên thực hiện:` khoảng `1,0 cm`). Độ rộng cột `<w:gridCol>`: **`2571 | 1659 | 1350 | 1290 dxa`** (`Họ và tên | Mã SV | Lớp | Khóa`). Chữ trong ô: **`14 pt` thường (KHÔNG in đậm)**, căn trái, `after="120"`, `line="360"`, `<w:ind w:firstLine="0"/>`.
+  - `Hà Nội - <Năm>`: `14 pt`, đậm + nghiêng, căn giữa, `before="1080"` (`54 pt`; có thể giảm nhẹ nếu tên đề tài dài > 3 dòng), `after="0"`. Đặt `<w:sectPr>` của Section 0 **ngay trong `<w:pPr>`** của đoạn này (chuyển sang Section 1 kiểu `nextPage`, **không** thêm `pageBreakBefore` ở đầu `LỜI CẢM ƠN` để tránh trang trắng sau bìa).
 - Lưu ý cơ chế gộp khoảng cách đoạn trong Word: giữa hai đoạn văn liền kề, khoảng cách thực tế là `max(after_trên, before_dưới)` (không cộng dồn), trong khi giữa đoạn văn và bảng (`<w:tbl>`) thì giữ nguyên.
-- Bật `<w:updateFields w:val="true"/>` trong `word/settings.xml` để Word tự cập nhật số trang khi mở file; luôn render ra ảnh/PDF để kiểm tra trực quan: **không có trang trắng chen sau bìa**, đúng font `Times New Roman`, phân cấp `X.Y.` đậm / `X.Y.Z.` đậm nghiêng, và Mục lục/Danh mục hình/bảng chữ đứng không in đậm trước khi bàn giao.
+- Bật `<w:updateFields w:val="true"/>` trong `word/settings.xml` để Word tự cập nhật số trang khi mở file; luôn mở kiểm chứng bằng **Microsoft Word** (và xuất PDF từ Word): **khung bìa bó sát 4 góc dấu căn lề**, **không có trang trắng chen sau bìa**, đúng font `Times New Roman`, tiêu đề bìa `16 pt` / nội dung `14 pt`, phân cấp `X.Y.` đậm / `X.Y.Z.` đậm nghiêng, và Mục lục/Danh mục hình/bảng chữ đứng không in đậm trước khi bàn giao.
 
 ### Mẫu mục lục
 ```text
