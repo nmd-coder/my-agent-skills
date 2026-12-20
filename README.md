@@ -16,7 +16,7 @@ Skill hướng dẫn cấu trúc, định dạng và trình bày **quyển báo 
   - Khổ A4 (`210 x 297 mm`), font `Times New Roman` cỡ **14**, dãn dòng **1.5 lines**.
   - Căn lề: Trên `2,5 cm` · Dưới `2 cm` · Trái `3,5 cm` · Phải `2 cm`.
   - Đánh số trang ở giữa phía trên đầu trang; đánh số đề mục tối đa 4 chữ số (`1.1.2.1`).
-  - **Quy tắc gạch đầu dòng**: Không dùng chấm tròn (`•`, `●`, `○`); dùng `-` cho ý mức 1 và `+` cho ý mức 2.
+  - **Quy tắc gạch đầu dòng**: Không dùng chấm tròn (`•`, `●`, `○`); dùng `-` cho ý mức 1 và `+` cho ý mức 2 (chỉ thụt dòng đầu `first-line indent` như đoạn văn thường, dòng 2 trở đi sát lề trái — không dùng `hanging indent` hay list tự động).
   - **Quy tắc viết tắt & trích dẫn**: Chỉ viết tắt thuật ngữ dùng > 3 lần; phân nhóm tài liệu tham khảo theo ngôn ngữ, sắp xếp ABC (tác giả Việt theo tên, tác giả nước ngoài theo họ) và thụt lề `1 cm` từ dòng thứ 2.
 - **Mẫu Bìa & Mẫu Mục lục**: Theo chuẩn Phụ lục C & D (HaUI).
 - **Quy cách Slide báo cáo (`.pptx`)**: Tỉ lệ `16:9`, font thống nhất (`>= 22 pt` cho nội dung, `>= 26 pt` cho tiêu đề), `6–10` dòng/slide, cấu trúc slide đầu/giữa/cuối và hiệu ứng đơn giản, nhanh.

@@ -63,8 +63,22 @@ Skill này đóng gói chuẩn trình bày **quyển báo cáo Bài tập lớn*
 
 ### Quy tắc gạch đầu dòng & liệt kê
 - **Tuyệt đối không** sử dụng dấu chấm tròn (`•`, `●`, `○`) làm gạch đầu dòng hay ký hiệu mở đầu cho một ý.
-- Dùng dấu gạch ngang **`-`** cho cấp nội dung thứ nhất (mức 1, lùi đồng bộ theo vị trí 1 tab, VD: `left="1080"`, `hanging="360"`).
-- Dùng dấu cộng **`+`** cho cấp nội dung sâu hơn (mức 2 trở đi lồng trong mức 1, VD: `left="1440"`, `hanging="360"`).
+- **Không dùng list/numbering tự động của Word (`<w:numPr>`) và không dùng hanging indent (`w:left` > 0 kèm `w:hanging`)** khiến cả khối chữ từ dòng 2 trở đi bị thụt hẳn vào trong. Thay vào đó, gõ trực tiếp ký tự **`-`** hoặc **`+`** như văn bản thường để **chỉ thụt dòng đầu tiên** (`firstLine`), còn **từ dòng thứ 2 trở đi quay về sát lề trái (`left="0"`)** giống hệt đoạn văn nội dung (căn **Justify**).
+- Dùng dấu gạch ngang **`-`** cho cấp nội dung thứ nhất (mức 1): dòng đầu thụt **1 tab** (`1,27 cm` / `720 dxa`, thẳng hàng với dòng đầu của đoạn văn thường), theo sau là **1 dấu cách thường** (`- Nội dung...`), không chèn ký tự tab sau dấu `-`; các dòng tiếp theo quay về sát lề trái (`left="0"`).
+- Dùng dấu cộng **`+`** cho cấp nội dung sâu hơn (mức 2 trở đi lồng trong mức 1): dòng đầu thụt sâu hơn mức 1 (khuyến nghị `1,9 cm` / `1080 dxa` hoặc **2 tab** `2,54 cm` / `1440 dxa`, thống nhất toàn bài), theo sau là **1 dấu cách thường** (`+ Nội dung...`); các dòng tiếp theo vẫn quay về sát lề trái (`left="0"`).
+- XML chuẩn cho đoạn liệt kê (đảm bảo không sót `w:numPr`, `w:hanging`, giữ `w:left="0"`):
+  ```xml
+  <!-- Mức 1: "- Nội dung..." (thụt dòng đầu 1 tab, dòng 2+ sát lề trái) -->
+  <w:pPr>
+    <w:ind w:left="0" w:firstLine="720"/>
+    <w:jc w:val="both"/>
+  </w:pPr>
+  <!-- Mức 2: "+ Nội dung..." (thụt dòng đầu sâu hơn mức 1, dòng 2+ sát lề trái) -->
+  <w:pPr>
+    <w:ind w:left="0" w:firstLine="1080"/>
+    <w:jc w:val="both"/>
+  </w:pPr>
+  ```
 - Có thể dùng đánh số `(1)`, `(2)`, `(3)` khi liệt kê các nguyên nhân/bước nối tiếp trong đoạn văn học thuật.
 
 ### Văn phong, mạch lạc & nguyên tắc chỉnh sửa
