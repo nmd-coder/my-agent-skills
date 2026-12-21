@@ -27,16 +27,19 @@ Skill hướng dẫn cấu trúc, định dạng và trình bày **quyển báo 
 
 ### `uml-erd-diagram-style`
 
-Skill quy chuẩn style, định dạng hiển thị và quy ước mô hình hóa cho 4 loại biểu đồ: **Use Case**, **Class (BCE/MVC)**, **Sequence** và **ERD (vật lý & logic)**.
+Skill quy chuẩn style, định dạng hiển thị và quy ước mô hình hóa cho các loại biểu đồ: **Use Case**, **Analysis Class (BCE)**, **Screen Class (`«screen»` / `«form»`)**, **Screen Navigation**, **Analysis Sequence**, **Screen Sequence / Collaboration** và **ERD (logic & vật lý)**.
 
 #### Nội dung chính được đóng gói
 - **Visual Style thống nhất**: Nền trắng hoàn toàn (`#FFFFFF`), viền & đường nối đen `#000000` (`1.0px`), đường nối vuông góc (`Orthogonal`), font `Times New Roman` 14pt, tắt khung biểu đồ ngoài (`showDiagramFrame=F`).
-- **Ngôn ngữ tiếng Việt chủ đạo**: Tên tác nhân, use case, lớp, thuộc tính, phương thức, message, bảng/cột ERD ưu tiên tiếng Việt; chỉ dùng tiếng Anh cho hậu tố/từ khóa kỹ thuật chuẩn (`UI`, `Controller`, `Service`, `DAO`, `alt`, `loop`, `PK`, `FK`, kiểu dữ liệu SQL).
+- **Ngôn ngữ tiếng Việt chủ đạo**: Tên tác nhân, use case, lớp, thuộc tính, phương thức, message, bảng/cột ERD ưu tiên tiếng Việt; chỉ dùng tiếng Anh cho hậu tố/từ khóa kỹ thuật chuẩn (`UI`, `Controller`, `Screen`, `Form`, `DAO`, `navigate`, `alt`, `loop`, `PK`, `FK`, kiểu dữ liệu SQL).
 - **Quy cách từng loại biểu đồ (`references/`)**:
-  - `use-case-diagram.md`: Không vẽ khung biên hệ thống & khung ngoài, giữ quan hệ `«Include»`/`«Extend»`.
-  - `class-diagram.md`: Mô hình BCE (`«boundary»`, `«control»`, `«entity»`, `«interface»`), đủ 3 ngăn và visibility (`+`, `-`, `#`).
-  - `sequence-diagram.md`: Thứ tự `Actor → Boundary → Control → Entity`, đánh số phân cấp (`1`, `1.1`, `1.2`), activation bars, mũi tên trả về nét đứt, `alt`/`loop`.
-  - `erd-diagram.md`: Bảng `UPPER_SNAKE_CASE` không dấu, cột `PascalCase` không dấu, Crow's Foot identifying/non-identifying.
+  - `use-case-diagram.md`: Không vẽ khung biên hệ thống & khung ngoài, đường nối thẳng không gấp khúc, tiếng Việt có dấu mặc định, chiều mũi tên `«Include»`/`«Extend»` chuẩn.
+  - `class-diagram.md`: Mô hình BCE (`«boundary»`, `«control»`, `«entity»`) — 3 ngăn chi tiết cho từng Use Case (ẩn kiểu dữ liệu thuộc tính, đủ getter/setter + hàm CRUD/truy vấn trên Entity, bội số `1`/`*` chỉ giữa Entity), đường nối thẳng không gấp khúc, icon Robustness cho biểu đồ tổng quan nhóm UC và sơ đồ Entity hệ thống.
+  - `screen-class-diagram.md`: Biểu đồ lớp màn hình (`«screen»`, `«form»`), `+<<system>>navigate()`, `camelCase` cho thuộc tính, đường nối thẳng không gấp khúc, Composition (`◆`) giữa `«screen»` và `«form»`, nhãn thao tác `Kích ...` giữa các `«screen»`.
+  - `screen-navigation-diagram.md`: Biểu đồ điều hướng giữa các màn hình (`«screen»` thu gọn, trái → phải, đường nối thẳng kèm nhãn `Kích ...`).
+  - `sequence-diagram.md`: Biểu đồ trình tự phân tích dùng icon Robustness (`Actor → ⊢○ UI → ↺ Controller → ○ Entity`), đánh số `1 → 1.1 → 1.1.1/1.1.2 → 1.2 → 1.3` (tự gọi `UI -> UI` hiển thị, không trả về Actor).
+  - `screen-sequence-diagram.md`: Biểu đồ trình tự / cộng tác màn hình (`Actor → Hub Screen → List Screen → Form(s) → Detail Screen`), hộp chữ nhật `instance : ClassName`, mũi tên liền một chiều, `<<system>>navigate()`.
+  - `erd-diagram.md`: Bảng bo góc `UPPER_SNAKE_CASE` không dấu, cột `PascalCase`, FK `<RefEntity><PKAttr>`, badge `PK`/`FK`/`N`/`U`, Crow's Foot vuông góc (nét liền identifying / nét đứt non-identifying), kiểu dữ liệu Visual Paradigm (`integer(10)`, `varchar(n)`, `decimal(12, 0)`, `bit`, `date`, `time(7)`, `timestamp`, `clob`).
 
 ---
 
@@ -80,6 +83,9 @@ my-agent-skills/
         └── references/
             ├── class-diagram.md
             ├── erd-diagram.md
+            ├── screen-class-diagram.md
+            ├── screen-navigation-diagram.md
+            ├── screen-sequence-diagram.md
             ├── sequence-diagram.md
             └── use-case-diagram.md
 ```
